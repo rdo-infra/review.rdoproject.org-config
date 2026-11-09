@@ -11,7 +11,7 @@
     s2i_ci_workspace_root: "{{ ansible_user_dir }}"
     s2i_quay_registry: quay.io
     s2i_quay_tag: >-
-      {{ s2i_ci_stream }}-{{ zuul.newrev | default(zuul.change | default('dev')) }},{{ s2i_ci_stream }}-latest
+      {{ s2i_quay_tag_prefix }}-{{ zuul.newrev | default(zuul.change | default('dev')) }},{{ s2i_quay_tag_prefix }}-latest
 
   tasks:
     - name: Read validated image refs from build phase

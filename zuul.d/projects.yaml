@@ -208,6 +208,10 @@
       jobs:
         - s2i-openstack-container-build-push:
             branches: main
+        - s2i-openstack-container-build-push:
+            branches: 19.0-beta
+            vars:
+              s21_quay_tag_prefix: 19.0-beta
 
 - project:
     name: github.com/openstack-k8s-operators/tcib
