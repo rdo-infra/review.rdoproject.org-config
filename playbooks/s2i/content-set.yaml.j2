@@ -2,7 +2,7 @@
 schemaVersion: 1
 stream: {{ s2i_ci_stream }}
 s2iCommit: "{{ s2i_ci_s2i_commit }}"
-tag: "{{ s2i_ci_stream }}-{{ s2i_ci_s2i_commit }}"
+tag: "{{ s2i_quay_tag_prefix }}-{{ s2i_ci_s2i_commit }}"
 registry: {{ s2i_quay_registry }}
 namespace: {{ s2i_quay_namespace }}
 created: "{{ ansible_date_time.iso8601 }}"
