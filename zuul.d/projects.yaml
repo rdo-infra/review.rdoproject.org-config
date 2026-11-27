@@ -180,6 +180,14 @@
     default-branch: main
     templates:
       - system-required
+    # Attach the secret-backed operator job from this trusted config project.
+    github-check-post-review:
+      jobs:
+        - openstack-k8s-operators-content-provider:
+            required-projects:
+              - openstack-k8s-operators/lightspeed-operator
+        - lightspeed-operator-deployment-crc:
+            voting: false
 
 - project:
     name: github.com/openstack-k8s-operators/mysqld_exporter
