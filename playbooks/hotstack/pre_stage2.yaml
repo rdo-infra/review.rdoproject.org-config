@@ -100,6 +100,27 @@
         file: "{{ zuul.executor.work_root }}/cloud-secrets.yaml"
         name: _hotstack_cloud_secrets
 
+    - name: Get Hotstack controller-0 host key into executor known_hosts
+      no_log: true
+      delegate_to: localhost
+      ansible.builtin.command:
+        cmd: >-
+          ssh-keyscan -T 10 {{ stack_outputs.controller_ansible_host.ansible_host }}
+      register: _controller_keyscan
+      until: _controller_keyscan.stdout | length > 0
+      retries: 30
+      delay: 10
+      changed_when: false
+
+    - name: Add Hotstack controller-0 host key to executor known_hosts
+      no_log: true
+      delegate_to: localhost
+      ansible.builtin.lineinfile:
+        path: "{{ (zuul.executor.work_root | dirname) ~ '/home/.ssh/known_hosts' }}"
+        line: "{{ item }}"
+        create: true
+      loop: "{{ _controller_keyscan.stdout_lines }}"
+
     - name: Add Hotstack controller-0 to ansible inventory
       no_log: true
       ansible.builtin.add_host: "{{ stack_outputs.controller_ansible_host }}"
