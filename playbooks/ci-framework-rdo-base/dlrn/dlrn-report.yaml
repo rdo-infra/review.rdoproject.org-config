@@ -9,9 +9,9 @@
         cifmw_project_dir: "{{ cifmw_basedir }}"
         included_file: "{{ cifmw_basedir }}/group_vars/all.yml"
       ansible.builtin.include_role:
-        name: cifmw_helpers
+        name: cifmw.general.cifmw_helpers
         tasks_from: include_file.yml
 
     - name: Report job status to DLRN
       ansible.builtin.include_role:
-        name: dlrn_report
+        name: cifmw.general.dlrn_report
